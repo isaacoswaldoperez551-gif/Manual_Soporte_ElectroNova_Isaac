@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Soporte – ElectroNova Inventario</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --azul-principal: #1565c0;
+            --azul-oscuro: #0d47a1;
+            --verde-accion: #2e7d32;
+            --rojo-eliminar: #c62828;
+            --fondo: #f0f4f8;
+            --tarjeta: #ffffff;
+            --texto: #1a2233;
+            --texto-suave: #5a6a82;
+            --borde: #dce3ed;
+            --codigo-fondo: #1e2740;
+            --codigo-texto: #a8d8ff;
+            --acento: #1976d2;
+            --advertencia-fondo: #fff8e1;
+            --advertencia-borde: #f9a825;
+            --tip-fondo: #e8f5e9;
+            --tip-borde: #2e7d32;
+            --peligro-fondo: #ffebee;
+            --peligro-borde: #c62828;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        /* SIDEBAR */
+        .layout { display: flex; min-height: 100vh; }
+
+        nav.sidebar {
+            width: 270px;
+            background: var(--azul-oscuro);
+            position: fixed;
+            top: 0; left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-logo {
+            padding: 28px 24px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-logo .marca {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+        }
+
+        .sidebar-logo .subtitulo {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .sidebar-section-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.35);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 20px 24px 8px;
+        }
+
+        nav.sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 24px;
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 400;
+            transition: background 0.15s, color 0.15s;
+            border-left: 3px solid transparent;
+        }
+
+        nav.sidebar a:hover {
+            background: rgba(255,255,255,0.08);
+            color: #ffffff;
+            border-left-color: #64b5f6;
+        }
+
+        nav.sidebar a .icono { font-size: 15px; opacity: 0.8; }
+
+        /* CONTENIDO PRINCIPAL */
+        main {
+            margin-left: 270px;
+            flex: 1;
+            padding: 0 0 80px;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #1565c0 0%, #0d47a1 60%, #1a237e 100%);
+            padding: 56px 60px;
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.9);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.75);
+            max-width: 580px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 28px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta-item {
+            font-size: 12.5px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .hero-meta-item strong { color: rgba(255,255,255,0.95); font-weight: 600; }
+
+        /* SECCIONES */
+        .seccion {
+            padding: 52px 60px;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .seccion:last-child { border-bottom: none; }
+
+        .seccion-id {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--azul-principal);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 8px;
+        }
+
+        .seccion h2 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: var(--texto);
+            margin-bottom: 20px;
+        }
+
+        .seccion h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--texto);
+            margin: 32px 0 12px;
+        }
+
+        .seccion p { color: var(--texto-suave); margin-bottom: 14px; max-width: 720px; }
+
+        /* TARJETAS DE FUNCIONES */
+        .grid-funciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .tarjeta-funcion {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .tarjeta-funcion .icono-gran {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .tarjeta-funcion h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .tarjeta-funcion p {
+            font-size: 13px;
+            color: var(--texto-suave);
+            margin: 0;
+        }
+
+        /* PASOS */
+        .pasos { display: flex; flex-direction: column; gap: 0; margin-top: 20px; }
+
+        .paso {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--borde);
+            position: relative;
+        }
+
+        .paso:last-child { border-bottom: none; }
+
+        .paso-num {
+            width: 34px;
+            height: 34px;
+            background: var(--azul-principal);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .paso-contenido h4 {
+            font-size: 14.5px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .paso-contenido p {
+            font-size: 13.5px;
+            color: var(--texto-suave);
+            margin: 0;
+            max-width: 600px;
+        }
+
+        /* CÓDIGO */
+        .bloque-codigo {
+            background: var(--codigo-fondo);
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 16px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--codigo-texto);
+            overflow-x: auto;
+            line-height: 1.6;
+        }
+
+        .bloque-codigo .comentario { color: #546e8a; }
+        .bloque-codigo .funcion { color: #82aaff; }
+        .bloque-codigo .cadena { color: #c3e88d; }
+        .bloque-codigo .num { color: #f78c6c; }
+
+        /* ALERTAS */
+        .alerta {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+            font-size: 13.5px;
+        }
+
+        .alerta-advertencia {
+            background: var(--advertencia-fondo);
+            border-left: 4px solid var(--advertencia-borde);
+        }
+
+        .alerta-tip {
+            background: var(--tip-fondo);
+            border-left: 4px solid var(--tip-borde);
+        }
+
+        .alerta-peligro {
+            background: var(--peligro-fondo);
+            border-left: 4px solid var(--peligro-borde);
+        }
+
+        .alerta .icono-alerta { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+        .alerta p { color: var(--texto); margin: 0; max-width: none; }
+        .alerta strong { font-weight: 600; }
+
+        /* TABLA DE CAMPOS */
+        .tabla-doc {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+            font-size: 13.5px;
+        }
+
+        .tabla-doc thead th {
+            background: var(--azul-principal);
+            color: white;
+            padding: 10px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .tabla-doc tbody td {
+            padding: 11px 16px;
+            border-bottom: 1px solid var(--borde);
+            color: var(--texto-suave);
+            vertical-align: top;
+        }
+
+        .tabla-doc tbody td:first-child {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--acento);
+            font-size: 12.5px;
+            font-weight: 500;
+        }
+
+        .tabla-doc tbody tr:nth-child(even) td { background: #f7f9fc; }
+
+        /* ERRORES */
+        .lista-errores { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+
+        .error-item {
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 20px 24px;
+        }
+
+        .error-item .error-titulo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .error-item .error-titulo .badge {
+            background: var(--peligro-fondo);
+            color: var(--rojo-eliminar);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .error-item p { font-size: 13.5px; color: var(--texto-suave); margin-bottom: 10px; }
+        .error-item p:last-child { margin-bottom: 0; }
+
+        .solucion-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--verde-accion);
+            margin-bottom: 4px;
+        }
+
+        /* BOTONES DEMO */
+        .demo-botones {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .btn-demo {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: default;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-guardar { background: #1565c0; color: white; }
+        .btn-editar { background: #2e7d32; color: white; }
+        .btn-eliminar { background: #c62828; color: white; }
+
+        /* GLOSARIO */
+        .glosario { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+
+        .termino {
+            display: flex;
+            gap: 16px;
+            padding: 14px 18px;
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            font-size: 13.5px;
+        }
+
+        .termino .term-nombre {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: var(--acento);
+            min-width: 120px;
+            font-size: 13px;
+        }
+
+        .termino .term-def { color: var(--texto-suave); }
+
+        /* FOOTER */
+        .footer {
+            background: var(--azul-oscuro);
+            color: rgba(255,255,255,0.55);
+            text-align: center;
+            padding: 28px;
+            font-size: 12.5px;
+        }
+
+        .footer strong { color: rgba(255,255,255,0.85); }
+
+        /* RESPONSIVE */
+        @media (max-width: 860px) {
+            nav.sidebar { width: 220px; }
+            main { margin-left: 220px; }
+            .hero, .seccion { padding: 36px 28px; }
+        }
+
+        @media (max-width: 620px) {
+            .layout { flex-direction: column; }
+            nav.sidebar { position: relative; width: 100%; height: auto; }
+            main { margin-left: 0; }
+            .hero, .seccion { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <div class="marca">⚡ ElectroNova</div>
+            <div class="subtitulo">Manual de Soporte</div>
+        </div>
+
+        <div class="sidebar-section-label">Introducción</div>
+        <a href="#descripcion"><span class="icono">📋</span> Descripción del sistema</a>
+        <a href="#requisitos"><span class="icono">💻</span> Requisitos</a>
+
+        <div class="sidebar-section-label">Uso del sistema</div>
+        <a href="#funciones"><span class="icono">⚙️</span> Funciones principales</a>
+        <a href="#agregar"><span class="icono">➕</span> Agregar producto</a>
+        <a href="#editar"><span class="icono">✏️</span> Editar producto</a>
+        <a href="#eliminar"><span class="icono">🗑️</span> Eliminar producto</a>
+
+        <div class="sidebar-section-label">Referencia</div>
+        <a href="#campos"><span class="icono">🔤</span> Campos del formulario</a>
+        <a href="#errores"><span class="icono">🚨</span> Solución de problemas</a>
+        <a href="#glosario"><span class="icono">📖</span> Glosario</a>
+        <a href="#contacto"><span class="icono">📞</span> Contacto de soporte</a>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main>
+
+        <!-- HERO -->
+        <div class="hero">
+            <div class="hero-badge">Documentación técnica</div>
+            <h1>Manual de Soporte<br>Sistema de Inventario</h1>
+            <p>Guía completa para operar, entender y resolver problemas del sistema de gestión de inventario de ElectroNova.</p>
+            <div class="hero-meta">
+                <div class="hero-meta-item"><strong>Versión:</strong> 1.0</div>
+                <div class="hero-meta-item"><strong>Plataforma:</strong> Navegador web</div>
+                <div class="hero-meta-item"><strong>Idioma:</strong> Español</div>
+                <div class="hero-meta-item"><strong>Actualizado:</strong> Junio 2025</div>
+            </div>
+        </div>
+
+        <!-- DESCRIPCIÓN -->
+        <div class="seccion" id="descripcion">
+            <div class="seccion-id">Sección 1</div>
+            <h2>Descripción del sistema</h2>
+            <p>ElectroNova es un sistema de gestión de inventario orientado a comercios de electrodomésticos. Permite registrar, visualizar, editar y eliminar productos desde una interfaz web sencilla, sin necesidad de instalar programas adicionales.</p>
+            <p>El sistema funciona completamente en el navegador. Los datos se guardan en memoria mientras la sesión esté abierta; al cerrar o recargar la página, el inventario se reinicia.</p>
+
+            <div class="alerta alerta-advertencia">
+                <span class="icono-alerta">⚠️</span>
+                <p><strong>Importante:</strong> El sistema no cuenta con base de datos persistente. Si recarga la página perderá todos los datos ingresados. Exporte o anote la información antes de cerrar.</p>
+            </div>
+
+            <div class="grid-funciones">
+                <div class="tarjeta-funcion">
+                    <div class="icono-gran">📦</div>
+                    <h4>Registro de productos</h4>
+                    <p>Ingrese electrodomésticos con código, nombre, marca, categoría, precio y cantidad.</p>
+                </div>
+                <div class="tarjeta-funcion">
+                    <div class="icono-gran">📋</div>
+                    <h4>Visualización en tabla</h4>
+                    <p>Consulte todo el inventario en tiempo real con formato claro y organizado.</p>
+                </div>
+                <div class="tarjeta-funcion">
+                    <div class="icono-gran">✏️</div>
+                    <h4>Edición de registros</h4>
+                    <p>Modifique cualquier producto cargando sus datos de nuevo en el formulario.</p>
+                </div>
+                <div class="tarjeta-funcion">
+                    <div class="icono-gran">🗑️</div>
+                    <h4>Eliminación segura</h4>
+                    <p>Borre productos con confirmación previa para evitar eliminaciones accidentales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- REQUISITOS -->
+        <div class="seccion" id="requisitos">
+            <div class="seccion-id">Sección 2</div>
+            <h2>Requisitos del sistema</h2>
+            <p>Al tratarse de una aplicación web, los requisitos son mínimos. No se necesita instalación.</p>
+
+            <table class="tabla-doc">
+                <thead>
+                    <tr>
+                        <th>Componente</th>
+                        <th>Requisito mínimo</th>
+                        <th>Recomendado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Navegador</td>
+                        <td>Chrome 80+, Firefox 75+, Edge 80+</td>
+                        <td>Chrome o Edge actualizados</td>
+                    </tr>
+                    <tr>
+                        <td>JavaScript</td>
+                        <td>Habilitado en el navegador</td>
+                        <td>Habilitado (obligatorio)</td>
+                    </tr>
+                    <tr>
+                        <td>Resolución de pantalla</td>
+                        <td>800 × 600 px</td>
+                        <td>1280 × 720 px o mayor</td>
+                    </tr>
+                    <tr>
+                        <td>Conexión a internet</td>
+                        <td>No requerida</td>
+                        <td>No requerida</td>
+                    </tr>
+                    <tr>
+                        <td>Archivos necesarios</td>
+                        <td>index.html, script.js, style.css</td>
+                        <td>Los tres en la misma carpeta</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alerta alerta-tip">
+                <span class="icono-alerta">✅</span>
+                <p><strong>Cómo abrir el sistema:</strong> Coloque los tres archivos (<code>index.html</code>, <code>script.js</code>, <code>style.css</code>) en la misma carpeta y abra <code>index.html</code> con doble clic o arrastrándolo al navegador.</p>
+            </div>
+        </div>
+
+        <!-- FUNCIONES PRINCIPALES -->
+        <div class="seccion" id="funciones">
+            <div class="seccion-id">Sección 3</div>
+            <h2>Funciones principales</h2>
+            <p>El sistema expone tres acciones principales sobre cada producto, representadas por botones de colores distintos para facilitar su identificación:</p>
+
+            <div class="demo-botones">
+                <button class="btn-demo btn-guardar">Guardar Producto</button>
+                <button class="btn-demo btn-editar">Editar</button>
+                <button class="btn-demo btn-eliminar">Eliminar</button>
+            </div>
+
+            <table class="tabla-doc" style="margin-top:24px;">
+                <thead>
+                    <tr>
+                        <th>Botón</th>
+                        <th>Función</th>
+                        <th>Confirmación requerida</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Guardar Producto</td>
+                        <td>Registra un nuevo producto en el inventario con los datos del formulario</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>Editar</td>
+                        <td>Carga los datos del producto al formulario para modificarlos</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td>Eliminar</td>
+                        <td>Borra permanentemente el producto del inventario</td>
+                        <td>Sí (cuadro de diálogo)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- AGREGAR PRODUCTO -->
+        <div class="seccion" id="agregar">
+            <div class="seccion-id">Sección 4</div>
+            <h2>Cómo agregar un producto</h2>
+            <p>Siga estos pasos para registrar un nuevo electrodoméstico en el inventario:</p>
+
+            <div class="pasos">
+                <div class="paso">
+                    <div class="paso-num">1</div>
+                    <div class="paso-contenido">
+                        <h4>Ingrese el código del producto</h4>
+                        <p>Escriba un identificador único para el artículo. Puede ser alfanumérico (ej. <code>TV-001</code>, <code>LAV-042</code>). El sistema no verifica duplicados, así que asegúrese de que el código no se repita.</p>
+                    </div>
+                </div>
+                <div class="paso">
+                    <div class="paso-num">2</div>
+                    <div class="paso-contenido">
+                        <h4>Complete nombre, marca y categoría</h4>
+                        <p>Ingrese el nombre del electrodoméstico (ej. <em>Televisor 55"</em>), la marca (ej. <em>Samsung</em>) y la categoría correspondiente (ej. <em>Televisores</em>, <em>Lavadoras</em>, <em>Refrigeradoras</em>).</p>
+                    </div>
+                </div>
+                <div class="paso">
+                    <div class="paso-num">3</div>
+                    <div class="paso-contenido">
+                        <h4>Ingrese precio y cantidad</h4>
+                        <p>El precio debe ser un valor numérico por unidad (sin símbolo de moneda). La cantidad indica el stock disponible. Ambos campos solo aceptan números.</p>
+                    </div>
+                </div>
+                <div class="paso">
+                    <div class="paso-num">4</div>
+                    <div class="paso-contenido">
+                        <h4>Haga clic en "Guardar Producto"</h4>
+                        <p>Si todos los campos están completos, el producto aparecerá inmediatamente en la tabla de inventario y el formulario se limpiará automáticamente.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alerta alerta-advertencia">
+                <span class="icono-alerta">⚠️</span>
+                <p><strong>Todos los campos son obligatorios.</strong> Si alguno está vacío al presionar "Guardar Producto", el sistema mostrará una alerta y no registrará el producto.</p>
+            </div>
+        </div>
+
+        <!-- EDITAR PRODUCTO -->
+        <div class="seccion" id="editar">
+            <div class="seccion-id">Sección 5</div>
+            <h2>Cómo editar un producto</h2>
+            <p>El proceso de edición funciona en dos fases: primero se carga el producto al formulario, luego se vuelve a guardar con los datos corregidos.</p>
+
+            <div class="pasos">
+                <div class="paso">
+                    <div class="paso-num">1</div>
+                    <div class="paso-contenido">
+                        <h4>Haga clic en "Editar" en la fila del producto</h4>
+                        <p>El sistema cargará automáticamente todos los datos de ese producto en los campos del formulario y lo eliminará temporalmente de la tabla.</p>
+                    </div>
+                </div>
+                <div class="paso">
+                    <div class="paso-num">2</div>
+                    <div class="paso-contenido">
+                        <h4>Modifique los campos que necesite</h4>
+                        <p>Cambie únicamente los datos que requieran actualización. Los demás campos conservan los valores originales.</p>
+                    </div>
+                </div>
+                <div class="paso">
+                    <div class="paso-num">3</div>
+                    <div class="paso-contenido">
+                        <h4>Haga clic en "Guardar Producto"</h4>
+                        <p>El producto se agregará de nuevo al inventario con los datos actualizados, ahora en la última posición de la tabla.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alerta alerta-advertencia">
+                <span class="icono-alerta">⚠️</span>
+                <p><strong>Atención:</strong> Al hacer clic en "Editar", el producto se elimina de la tabla de inmediato. Si cierra la página o recarga el navegador antes de guardar, ese producto se perderá definitivamente.</p>
+            </div>
+        </div>
+
+        <!-- ELIMINAR PRODUCTO -->
+        <div class="seccion" id="eliminar">
+            <div class="seccion-id">Sección 6</div>
+            <h2>Cómo eliminar un producto</h2>
+
+            <div class="pasos">
+                <div class="paso">
+                    <div class="paso-num">1</div>
+                    <div class="paso-contenido">
+                        <h4>Haga clic en "Eliminar" en la fila del producto</h4>
+                        <p>El sistema mostrará un cuadro de confirmación preguntando: <em>"¿Desea eliminar este producto?"</em></p>
+                    </div>
+                </div>
+                <div class="paso">
+                    <div class="paso-num">2</div>
+                    <div class="paso-contenido">
+                        <h4>Confirme o cancele la acción</h4>
+                        <p>Haga clic en <strong>Aceptar</strong> para borrar el producto permanentemente, o en <strong>Cancelar</strong> para mantenerlo en el inventario.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alerta alerta-peligro">
+                <span class="icono-alerta">🚨</span>
+                <p><strong>Esta acción es irreversible.</strong> Una vez confirmada la eliminación, el producto no puede recuperarse. Verifique bien la fila antes de confirmar.</p>
+            </div>
+        </div>
+
+        <!-- CAMPOS DEL FORMULARIO -->
+        <div class="seccion" id="campos">
+            <div class="seccion-id">Sección 7</div>
+            <h2>Campos del formulario</h2>
+            <p>Referencia completa de cada campo disponible en el formulario de registro:</p>
+
+            <table class="tabla-doc">
+                <thead>
+                    <tr>
+                        <th>Campo (ID)</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>codigo</td>
+                        <td>Texto</td>
+                        <td>Identificador único del producto. Definido libremente por el usuario.</td>
+                        <td>TV-001</td>
+                    </tr>
+                    <tr>
+                        <td>nombre</td>
+                        <td>Texto</td>
+                        <td>Nombre descriptivo del electrodoméstico.</td>
+                        <td>Televisor Smart 55"</td>
+                    </tr>
+                    <tr>
+                        <td>marca</td>
+                        <td>Texto</td>
+                        <td>Fabricante o marca comercial del producto.</td>
+                        <td>Samsung</td>
+                    </tr>
+                    <tr>
+                        <td>categoria</td>
+                        <td>Texto</td>
+                        <td>Agrupación del producto por tipo de electrodoméstico.</td>
+                        <td>Televisores</td>
+                    </tr>
+                    <tr>
+                        <td>precio</td>
+                        <td>Número</td>
+                        <td>Precio por unidad en moneda local. No incluir símbolo.</td>
+                        <td>850</td>
+                    </tr>
+                    <tr>
+                        <td>cantidad</td>
+                        <td>Número</td>
+                        <td>Unidades disponibles en stock.</td>
+                        <td>12</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SOLUCIÓN DE PROBLEMAS -->
+        <div class="seccion" id="errores">
+            <div class="seccion-id">Sección 8</div>
+            <h2>Solución de problemas frecuentes</h2>
+
+            <div class="lista-errores">
+
+                <div class="error-item">
+                    <div class="error-titulo">
+                        <span>🔴</span>
+                        Aparece alerta "Complete todos los campos"
+                        <span class="badge">Error de validación</span>
+                    </div>
+                    <p>El sistema detectó que uno o más campos del formulario están vacíos al intentar guardar.</p>
+                    <div class="solucion-label">Solución</div>
+                    <p>Revise que todos los campos (Código, Nombre, Marca, Categoría, Precio y Cantidad) tengan algún valor ingresado antes de presionar "Guardar Producto".</p>
+                </div>
+
+                <div class="error-item">
+                    <div class="error-titulo">
+                        <span>🔴</span>
+                        El inventario desapareció al recargar la página
+                        <span class="badge">Pérdida de datos</span>
+                    </div>
+                    <p>El sistema almacena los productos únicamente en la memoria del navegador (variable JavaScript). Al recargar o cerrar la pestaña, esa memoria se borra.</p>
+                    <div class="solucion-label">Solución</div>
+                    <p>No recargue la página mientras tenga datos importantes. Para conservar el inventario entre sesiones, se recomienda anotar los datos o implementar una solución de almacenamiento (localStorage o base de datos).</p>
+                </div>
+
+                <div class="error-item">
+                    <div class="error-titulo">
+                        <span>🔴</span>
+                        El sistema no abre o la tabla no aparece
+                        <span class="badge">Problema de archivos</span>
+                    </div>
+                    <p>Los tres archivos del sistema (<code>index.html</code>, <code>script.js</code>, <code>style.css</code>) deben estar en la misma carpeta. Si alguno falta o está renombrado, el sistema no funcionará correctamente.</p>
+                    <div class="solucion-label">Solución</div>
+                    <p>Verifique que los tres archivos existen, tienen exactamente esos nombres y están en la misma carpeta. Luego abra <code>index.html</code> nuevamente.</p>
+                </div>
+
+                <div class="error-item">
+                    <div class="error-titulo">
+                        <span>🔴</span>
+                        JavaScript desactivado en el navegador
+                        <span class="badge">Configuración</span>
+                    </div>
+                    <p>Si JavaScript está desactivado, los botones no responderán y la tabla no se actualizará.</p>
+                    <div class="solucion-label">Solución</div>
+                    <p>En Chrome: vaya a <em>Configuración → Privacidad y seguridad → Configuración del sitio → JavaScript</em> y asegúrese de que esté activado. Luego recargue la página.</p>
+                </div>
+
+                <div class="error-item">
+                    <div class="error-titulo">
+                        <span>🟡</span>
+                        El producto editado aparece al final de la tabla
+                        <span class="badge">Comportamiento esperado</span>
+                    </div>
+                    <p>Al editar un producto, el sistema lo elimina de su posición original y, al guardarlo, lo agrega al final del arreglo.</p>
+                    <div class="solucion-label">Aclaración</div>
+                    <p>Este es el comportamiento normal del sistema actual. El orden de los productos puede variar luego de una edición.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- GLOSARIO -->
+        <div class="seccion" id="glosario">
+            <div class="seccion-id">Sección 9</div>
+            <h2>Glosario de términos</h2>
+
+            <div class="glosario">
+                <div class="termino">
+                    <span class="term-nombre">inventario</span>
+                    <span class="term-def">Lista de todos los productos registrados en el sistema, mostrada en la tabla de la parte inferior.</span>
+                </div>
+                <div class="termino">
+                    <span class="term-nombre">código</span>
+                    <span class="term-def">Identificador alfanumérico único que se asigna a cada producto para distinguirlo de los demás.</span>
+                </div>
+                <div class="termino">
+                    <span class="term-nombre">categoría</span>
+                    <span class="term-def">Agrupación temática del producto según su tipo (ej. Televisores, Lavadoras, Refrigeradoras).</span>
+                </div>
+                <div class="termino">
+                    <span class="term-nombre">stock</span>
+                    <span class="term-def">Cantidad de unidades disponibles de un producto en el inventario.</span>
+                </div>
+                <div class="termino">
+                    <span class="term-nombre">formulario</span>
+                    <span class="term-def">Conjunto de campos en la parte superior de la pantalla donde se ingresan los datos de un producto.</span>
+                </div>
+                <div class="termino">
+                    <span class="term-nombre">memoria del navegador</span>
+                    <span class="term-def">Espacio temporal en el que el sistema guarda los productos. Se borra al cerrar o recargar la pestaña.</span>
+                </div>
+                <div class="termino">
+                    <span class="term-nombre">localStorage</span>
+                    <span class="term-def">Mecanismo del navegador que permite guardar datos de forma persistente (no implementado en la versión actual).</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACTO -->
+        <div class="seccion" id="contacto">
+            <div class="seccion-id">Sección 10</div>
+            <h2>Contacto de soporte</h2>
+            <p>Si encontró un problema que no está cubierto en este manual, comuníquese con el equipo de soporte técnico:</p>
+
+            <table class="tabla-doc" style="max-width:560px; margin-top:16px;">
+                <thead>
+                    <tr>
+                        <th>Canal</th>
+                        <th>Detalle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Correo</td>
+                        <td>soporte@electronova.com</td>
+                    </tr>
+                    <tr>
+                        <td>Teléfono</td>
+                        <td>+503 2000-0000</td>
+                    </tr>
+                    <tr>
+                        <td>Horario de atención</td>
+                        <td>Lunes a viernes, 8:00 a.m. – 5:00 p.m.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alerta alerta-tip" style="margin-top:20px; max-width:560px;">
+                <span class="icono-alerta">💡</span>
+                <p>Al contactar soporte, indique el problema exacto, el navegador que utiliza y los pasos que realizó antes del error. Esto agiliza la atención.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>ElectroNova</strong> — Sistema de Gestión de Inventario · Manual de Soporte v1.0<br>
+            Documento interno · Junio 2025
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>
